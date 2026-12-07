@@ -1,1 +1,4 @@
-
+$ apt install systemd-zram-generator
+$ zram-size = ram / 2
+$ compression-algorithm = zstd
+$ swap-priority = 100
