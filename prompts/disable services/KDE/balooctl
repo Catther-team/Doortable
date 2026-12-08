@@ -1,2 +1,4 @@
 balooctl6 disable
 balooctl6 purge
+
+akonadictl stop
