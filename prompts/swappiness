@@ -1,0 +1,2 @@
+$ nano /etc/sysctl.conf
+$ vm.swappiness = 10
