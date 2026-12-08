@@ -1,8 +1,10 @@
 $ apt install systemd-zram-generator
 $ nano /etc/systemd/zram-generator.conf
-$ zram-size = ram / 2
-$ compression-algorithm = zstd
-$ swap-priority = 100
 
-$ systemctl daemon-reload
-$ systemctl start /dev/zram0
+[zram0]
+zram-size = ram / 2
+compression-algorithm = zstd
+swap-priority = 100
+
+systemctl daemon-reload
+systemctl start /dev/zram0
