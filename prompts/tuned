@@ -1,0 +1,3 @@
+& apt install tuned
+$ sudo systemctl enable --now tuned
+& tuned-adm desktop
