@@ -1,1 +1,0 @@
-$ apt purge kmail kontact korganizer akregator konversation && sudo apt autoremove
