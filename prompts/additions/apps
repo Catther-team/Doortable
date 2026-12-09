@@ -1,1 +1,11 @@
 flatpak install https://pkgs.fluxer.com/flatpak/fluxer.flatpakref
+flatpak install flathub org.kde.koko
+flatpak install flathub org.videolan.VLC
+flatpak install flathub com.github.tchx84.Flatseal
+flatpak install flathub com.usebottles.bottles
+
+
+# .deb
+
+$ apt install timeshift
+$ apt install gufw
