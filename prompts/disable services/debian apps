@@ -1,1 +1,2 @@
-$ apt purge goldendict-ng gwenview imagemagick imagemagick-6.q16 gimp konqueror anthy anthy-common xiterm+thai xterm fcitx5 fcitx5-data fcitx5-mozc fcitx5-migrator mozc-utils-gui im-config kmousetool kmouth sweeper kwalletmanager kfind kdeconnect akregator okular kontrast grantlee-editor kaddressbook
+$ apt purge goldendict-ng gwenview imagemagick imagemagick-7.q16 gimp konqueroranthy anthy-common xiterm+thai xterm fcitx5 fcitx5-data fcitx5-mozc fcitx5-config-qt kde-config-fcitx5 mozc-utils-gui im-config kmousetool kmouth sweeper kwalletmanager kfind kdeconnect akregator okular kontrast grantlee-editor kaddressbook
+$ apt autoremove
