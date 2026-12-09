@@ -1,8 +1,2 @@
 $ apt install wine wine32
 $ apt install winetricks
-
-# bottles
-
-flatpak-builder --repo=bottles --force-clean --user build-dir com.usebottles.bottles.yml
-flatpak remote-add --user bottles bottles --no-gpg-verify
-flatpak install --user bottles com.usebottles.bottles
