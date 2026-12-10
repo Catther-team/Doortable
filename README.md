@@ -2,7 +2,7 @@
 
 # Catther Doortable
 
-### I became what we became
+### Eu me tornei com o que nós tornamos
 
 Um sistema operacional baseado no Debian para coisas simples e produtividade.
 
