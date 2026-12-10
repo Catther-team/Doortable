@@ -1,0 +1,2 @@
+$ apt install python3-pyqt6 kde-cli-tools 
+$ apt install ./painel-controle_0.1.0-1_all.deb
