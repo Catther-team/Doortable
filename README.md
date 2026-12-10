@@ -51,7 +51,7 @@ Janela de primeiros passos inspirada no Welcome do Linux Mint: foto de perfil, t
 
 | Pasta ou arquivo | Conteúdo |
 |---|---|
-| [`prompts/`](prompts) | Comandos e ajustes usados para montar o sistema (zram, swappiness, earlyoom, tuned, compatibilidade, visual) |
+| [`prompts/`](prompts) | Comandos e ajustes usados para montar o sistema (zram, swappiness, earlyoom, tuned, compatibilidade com aplicativos, visual padrão, containers, remoções no debian padrão e remoções no KDE) |
 | [`wallpapers/`](wallpapers) | Papéis de parede |
 | [`contrib/`](contrib) | Desenvolvedores e testadores |
 | [`external (credits)`](external%20%28credits%29) | Créditos a projetos externos |
