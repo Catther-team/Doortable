@@ -59,8 +59,8 @@ Janela de primeiros passos inspirada no Welcome do Linux Mint: foto de perfil, t
 ## Equipe
 
 - [migueloebes](https://github.com/migueloebes): criador
-- [yayr](https://github.com/orgs/Catther-team/people/yutaz367): desenvolvimento e testes
-- lumatimes: testes
+- [vayr](https://github.com/orgs/Catther-team/people/yutaz367): desenvolvimento e testes
+- [lumatimes](https://github.com/lumatimes): testes
 
 ## Suporte e contato
 
