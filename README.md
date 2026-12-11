@@ -4,7 +4,7 @@
 
 ### Eu me tornei com o que nós tornamos
 
-Um sistema operacional baseado no Debian para coisas simples e produtividade.
+Uma distribuição linux baseada no Debian completo e brasileiro 
 
 </div>
 
