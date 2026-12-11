@@ -1,1 +1,0 @@
-$  apt purge plasma-welcome && sudo apt autoremove
