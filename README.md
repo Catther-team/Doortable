@@ -34,7 +34,7 @@ Alternativa às Configurações do Sistema do KDE, organizada como o Painel de C
 
 Janela de primeiros passos inspirada no Welcome do Linux Mint: foto de perfil, tema, sugestões de aplicativos, atalhos para o Painel de Controle e busca de drivers. — Ele não usa nenhuma parte do código, ícones ou temas do linux mint.
 
-**Estado:** terceira versão, testada e aprovada em uma máquina KDE e validada no doortable — Poderá ter alterações. — Ele não usa nenhuma parte do código, ícones ou temas da microsoft.
+**Estado:** versão final, testada e aprovada em uma máquina KDE e validada no doortable — Ele não usa nenhuma parte do código, ícones ou temas da microsoft.
 
 ### [Catther store (ou kloja)](https://github.com/Catther-team/catther-store)
 
