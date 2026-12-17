@@ -1,1 +1,3 @@
-tenha paciência.
+• Ícones e cursores: Copie de ~/.local/share/icons/ ou ~/.icons/ para /usr/share/icons/.
+• Temas do Plasma e estilos de janela: Copie de ~/.local/share/plasma/ e ~/.local/share/aurorae/ para /usr/share/plasma/ e /usr/share/aurorae/.
+• Wallpapers: Coloque suas imagens de fundo em /usr/share/wallpapers/ e aplique o papel de parede novamente pelas configurações do KDE apontando para esse novo caminho.
