@@ -1,0 +1,110 @@
+# parte que pedi pro gemini, preguiça bateu fio... 
+# meu mano, eu já faço tudo manual. deixe eu adiantar minha parte também ;-;
+
+git clone https://github.com/pieroproietti/get-eggs
+cd get-eggs
+sudo ./get-eggs.sh
+
+sudo eggs calamares --install
+
+#!/bin/bash
+
+# Verifica se não está rodando diretamente como root (precisa saber qual é o usuário modelo)
+if [ "$EUID" -eq 0 ]; then
+  echo "Erro: Rode este script como o seu usuário normal (sem sudo). Ele pedirá a senha quando precisar."
+  exit 1
+fi
+
+USUARIO_ATUAL="$USER"
+HOME_ATUAL="$HOME"
+
+echo "=========================================================="
+echo " Preparando /etc/skel do KDE Plasma 6 para o Penguins' Eggs"
+echo "=========================================================="
+
+# 1. Parar o daemon de atividades do Plasma 6 para copiar o banco SQLite de favoritos sem corromper
+echo "[1/6] Parando serviço de atividades do Plasma 6..."
+systemctl --user stop plasma-kactivitymanagerd.service
+sleep 1
+
+# 2. Executar o comando nativo do Penguins' Eggs para sincronizar o básico
+echo "[2/6] Executando 'sudo eggs tools skel'..."
+sudo eggs tools skel
+
+# 3. Garantir que os arquivos específicos do Plasma 6 (posições e favoritos) foram copiados
+echo "[3/6] Garantindo cópia das posições de ícones e banco de favoritos do Plasma 6..."
+sudo mkdir -p /etc/skel/.config
+sudo mkdir -p /etc/skel/.local/share/kactivitymanagerd/resources
+sudo mkdir -p /etc/skel/Desktop
+
+sudo cp -f "$HOME_ATUAL/.config/plasma-org.kde.plasma.desktop-appletsrc" /etc/skel/.config/ 2>/dev/null
+sudo cp -f "$HOME_ATUAL/.config/plasmashellrc" /etc/skel/.config/ 2>/dev/null
+sudo cp -f "$HOME_ATUAL/.config/kdeglobals" /etc/skel/.config/ 2>/dev/null
+sudo cp -f "$HOME_ATUAL/.config/kactivitymanagerd-statsrc" /etc/skel/.config/ 2>/dev/null
+sudo cp -f "$HOME_ATUAL/.local/share/kactivitymanagerd/resources/database"* /etc/skel/.local/share/kactivitymanagerd/resources/ 2>/dev/null
+
+# Reiniciar o serviço de atividades no seu usuário
+systemctl --user start plasma-kactivitymanagerd.service
+
+# 4. Limpar caminhos absolutos com o nome do seu usuário nos arquivos de configuração
+echo "[4/6] Limpando referências ao usuário '$USUARIO_ATUAL'..."
+sudo sed -i "s|/home/$USUARIO_ATUAL|/home/\$USER|g" /etc/skel/.config/plasma-org.kde.plasma.desktop-appletsrc 2>/dev/null
+sudo sed -i "s|/home/$USUARIO_ATUAL|/home/\$USER|g" /etc/skel/.config/kactivitymanagerd-statsrc 2>/dev/null
+
+# 5. Padronizar os atalhos (.desktop) da área de trabalho e criar corretor de idioma
+echo "[5/6] Configurando atalhos da Área de Trabalho e ajuste de idioma..."
+PASTA_DESKTOP_ATUAL=$(xdg-user-dir DESKTOP)
+
+# Copia os .desktop da pasta atual para /etc/skel/Desktop
+if [ -d "$PASTA_DESKTOP_ATUAL" ]; then
+    sudo cp -f "$PASTA_DESKTOP_ATUAL/"*.desktop /etc/skel/Desktop/ 2>/dev/null
+fi
+
+# Remove duplicatas de "Área de trabalho" no /etc/skel para evitar pastas duplicadas no boot
+sudo rm -rf "/etc/skel/Área de trabalho" "/etc/skel/Área de Trabalho" 2>/dev/null
+sudo chmod +x /etc/skel/Desktop/*.desktop 2>/dev/null
+
+# Cria o script de autostart que move os ícones para a pasta certa (PT-BR, EN, etc.) no primeiro login
+sudo mkdir -p /etc/skel/.config/autostart /etc/skel/.local/bin
+
+sudo bash -c 'cat << "EOF" > /etc/skel/.local/bin/fix-desktop-icons.sh
+#!/bin/bash
+DESKTOP_DIR=$(xdg-user-dir DESKTOP)
+if [ "$DESKTOP_DIR" != "$HOME/Desktop" ] && [ -d "$HOME/Desktop" ]; then
+    mkdir -p "$DESKTOP_DIR"
+    mv "$HOME/Desktop/"*.desktop "$DESKTOP_DIR/" 2>/dev/null
+    chmod +x "$DESKTOP_DIR/"*.desktop 2>/dev/null
+    rmdir "$HOME/Desktop" 2>/dev/null
+    dbus-send --session --type=signal /Desktop org.kde.KDirNotify.FilesAdded string:"desktop:/" 2>/dev/null
+fi
+rm -f "$HOME/.config/autostart/fix-desktop-icons.desktop"
+rm -f "$HOME/.local/bin/fix-desktop-icons.sh"
+EOF'
+
+sudo chmod +x /etc/skel/.local/bin/fix-desktop-icons.sh
+
+sudo bash -c 'cat << "EOF" > /etc/skel/.config/autostart/fix-desktop-icons.desktop
+[Desktop Entry]
+Type=Application
+Name=Fix Desktop Icons
+Exec=/bin/bash -c "$HOME/.local/bin/fix-desktop-icons.sh"
+NoDisplay=true
+EOF'
+
+# 6. Ajustar permissões finais do /etc/skel
+echo "[6/6] Ajustando permissões para root:root..."
+sudo chown -R root:root /etc/skel/
+
+echo "=========================================================="
+echo " Concluído! Agora basta gerar a sua ISO rodando:"
+echo " sudo eggs produce"
+echo "=========================================================="
+
+chmod +x preparar-iso-kde.sh
+./preparar-iso-kde.sh
+
+
+sudo eggs produce
+
+
+
