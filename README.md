@@ -85,3 +85,4 @@ Complementar do painel de controle, é uma alternativa a troca de temas do KDE p
 ## Licença e versões beta
 
 [GPL-2.0](LICENSE). Os aplicativos têm repositórios e licenças próprios.
+[Repositório de desenvolvimento do Doortable](https://github.com/migueloebes/Catther-Doortable-Builds)
