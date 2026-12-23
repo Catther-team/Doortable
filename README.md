@@ -12,7 +12,7 @@ Uma distribuição linux baseada no Debian completo e brasileiro
 
 ## Sobre
 
-O Doortable parte do Debian 13 (Trixie) com o KDE Plasma e acrescenta ajustes de desempenho, compatibilidade e aplicativos próprios.
+O Doortable parte do Debian 13 (Trixie) com o KDE Plasma e versões em Cinnamon e XFCE, que acrescenta ajustes de desempenho, compatibilidade, recursos para programação e aplicativos próprios.
 
 ## Requisitos mínimos
 
@@ -58,6 +58,7 @@ Complementar do painel de controle, é uma alternativa a troca de temas do KDE p
 - Koko: visualizador de imagens
 - VLC: áudio e vídeo
 - Flatseal: permissões de apps Flatpak
+- Gear lever: permissão de apps AppImage
 
 ## O que há neste repositório
 
