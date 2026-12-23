@@ -82,6 +82,6 @@ Complementar do painel de controle, é uma alternativa a troca de temas do KDE p
 - Comunidade no Fluxer: <https://fluxer.gg/8q0S5NZf>
 - X: [@migueloebes](https://x.com/migueloebes)
 
-## Licença
+## Licença e versões beta
 
 [GPL-2.0](LICENSE). Os aplicativos têm repositórios e licenças próprios.
