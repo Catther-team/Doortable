@@ -8,7 +8,7 @@ Uma distribuição linux baseada no Debian completo e brasileiro
 
 </div>
 
-> **Projeto em desenvolvimento.** versões finais em KDE, Cinnamon versão final e XFCE versão beta. [Saiba mais](https://github.com/migueloebes/Catther-Doortable-Builds)
+> **Projeto em desenvolvimento.** versões finais em KDE, Cinnamon (principal) versão final e XFCE versão beta. [Saiba mais](https://github.com/migueloebes/Catther-Doortable-Builds)
 
 ## Sobre
 
