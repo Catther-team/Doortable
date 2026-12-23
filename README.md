@@ -8,7 +8,7 @@ Uma distribuição linux baseada no Debian completo e brasileiro
 
 </div>
 
-> **Projeto em desenvolvimento.** Ainda não há uma versão publicada para baixar.
+> **Projeto em desenvolvimento.** versões finais em KDE, Cinnamon versão final e XFCE versão beta.
 
 ## Sobre
 
@@ -49,6 +49,8 @@ Complementar do painel de controle, é uma alternativa a troca de temas do KDE p
 **Estado:** sendo revisado, o aplicativo ainda não foi testado em uma máquina KDE — Poderá ter alterações no futuro
 
 > Os quatro aplicativos foram escritos com IA (Claude, da Anthropic), a partir de pedidos e revisões humanas. Leia o README de cada um antes de usar.
+> Os quatro aplicativos serão portados para cada interface com IA (Claude, da Anthropic), a partir de pedidos e revisões humanas.
+> O aplicativo de boas-vindas e em Cinnamon e XFCE será separado da versão KDE, para atender outro tipo de forma.
 
 ## Outros programas incluídos
 
